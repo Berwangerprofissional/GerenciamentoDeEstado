@@ -1,16 +1,16 @@
-
 import 'package:flutter/material.dart';
+import '../../models/product.dart';
 
-class CounterProvider extends ChangeNotifier {
-  int value = 0;
+class ProductProvider extends ChangeNotifier {
+  List<Product> products = [
+    Product(name: "Notebook", price: 3500),
+    Product(name: "Mouse", price: 120),
+    Product(name: "Teclado", price: 250),
+    Product(name: "Monitor", price: 900),
+  ];
 
-  void increment() {
-    value++;
-    notifyListeners();
-  }
-
-  void decrement() {
-    value--;
+  void toggleFavorite(int index) {
+    products[index].favorite = !products[index].favorite;
     notifyListeners();
   }
 }
